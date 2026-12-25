@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Light Reader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <div id="controls" class="controls" hidden>
+      <div id="hostname" class="hostname"></div>
+      <label class="toggle-row" for="toggle">
+        <span class="toggle-label">Light mode</span>
+        <span class="switch">
+          <input id="toggle" type="checkbox">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+    <p id="unavailable" class="unavailable" hidden>Not available on this page</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
