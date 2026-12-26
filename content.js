@@ -10,11 +10,11 @@ html.${ACTIVE_CLASS} {
   min-height: 100%;
 }
 
-html.${ACTIVE_CLASS} :is(img, video, picture, canvas, iframe, [style*="background-image"]) {
+html.${ACTIVE_CLASS} :is(img, video, picture, canvas, iframe, [style*="background-image"]:empty) {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
-html.${ACTIVE_CLASS} :is(picture, [style*="background-image"]) :is(img, video, picture, canvas, iframe, [style*="background-image"]) {
+html.${ACTIVE_CLASS} picture :is(img, video, picture, canvas, iframe, [style*="background-image"]:empty) {
   filter: none !important;
 }
 `;
@@ -45,6 +45,12 @@ html.${ACTIVE_CLASS} :is(picture, [style*="background-image"]) :is(img, video, p
     chrome.storage.local.get(hostname, (result) => {
       if (result[hostname]) {
         applyTheme(true);
+      }
+    });
+
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName === "local" && Object.prototype.hasOwnProperty.call(changes, hostname)) {
+        applyTheme(Boolean(changes[hostname].newValue));
       }
     });
   }
