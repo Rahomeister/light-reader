@@ -1,9 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Light Reader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Convert forced-dark websites into a readable light theme per domain.",
   "permissions": ["storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-light-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Toggle Light Reader on the current domain"
+    }
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Light Reader",
