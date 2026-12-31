@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Light Reader",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Convert forced-dark websites into a readable light theme per domain.",
   "permissions": ["storage", "activeTab"],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
   },
   "commands": {
     "toggle-light-mode": {
@@ -35,5 +36,11 @@
       "js": ["content.js"],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "light-reader@rahomeister.github.io",
+      "strict_min_version": "121.0"
+    }
+  }
 }

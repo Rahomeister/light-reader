@@ -10,7 +10,7 @@
     <div id="controls" class="controls" hidden>
       <div id="hostname" class="hostname"></div>
       <label class="toggle-row" for="toggle">
-        <span class="toggle-label">Light mode</span>
+        <span class="toggle-label">Light mode <span id="auto-tag" class="auto-tag" hidden>(auto)</span></span>
         <span class="switch">
           <input id="toggle" type="checkbox">
           <span class="slider"></span>
@@ -25,9 +25,21 @@
         <input id="preserve-media" type="checkbox">
         <span>Keep original media</span>
       </label>
-      <div class="hint">Shortcut: Alt+Shift+L</div>
     </div>
     <p id="unavailable" class="unavailable" hidden>Not available on this page</p>
+    <div class="global-section">
+      <label class="toggle-row" for="auto-detect">
+        <span class="toggle-text">
+          <span class="toggle-label">Auto-detect dark sites</span>
+          <span class="toggle-note">Only flips dark pages</span>
+        </span>
+        <span class="switch">
+          <input id="auto-detect" type="checkbox">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <div class="hint">Shortcut: Alt+Shift+L</div>
+    </div>
   </main>
   <script src="popup.js"></script>
 </body>
